@@ -1,0 +1,16 @@
+choice	option used	where it comes from
+start of the chain	the authors' file of means by industry and year (194 industry codes, 5 years)	file cps1-mf.dta; the code that made it is not public
+employment measure	shares of workers, not hours or full-time equivalents, as the file has them	Table V, note; Data Appendix A.2
+annual change in shares	100 times (1993 minus 1979), divided by 14	code; Table V, title and note
+change in computer use	10 times (1993 minus 1984), not divided by years	code; Table V, note
+lagged education	10 times the mean years of education in 1974	code; Table V, note
+industries with a missing change	left out: codes 301 and 332	code; not said in the paper
+two industries called suspect	left out: codes 122 and 301 (301 had already left)	code; the paper states 194 consistent codes (Data Appendix A.5) and 191 used (Table V), not which ones left
+order of drops and weights	the shares used in the weights are computed after the drops	code; not said in the paper
+regression weight	product over sum of the employment shares of 1979 and 1993	code; Table V, note
+kind of weight	analytic weights	log ("analytic weights assumed"); not said in the paper
+standard errors	classical, residual variance over n minus k	Stata's mvreg; the paper says only "standard errors"
+missing lagged education	the industry leaves part (2) only, n = 190	Stata; Table V, n
+weighted mean change	computed once on the 191 industries and printed in both parts	log; Table V, last row
+single precision	each new variable rounded to 4 bytes when stored	Stata default; makes no difference at seven digits here
+missing values in comparisons	the code compares only for equality, so Stata's rule that missing is larger than any number has no effect	code

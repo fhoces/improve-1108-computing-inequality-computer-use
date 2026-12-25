@@ -1,0 +1,2 @@
+file	address	date	sha256	use
+akk-comp_table5.zip	https://www.dropbox.com/s/4uvp724r37wz2mo/akk-comp_table5.zip?dl=1 (linked from https://economics.mit.edu/people/faculty/david-h-autor/data-archive, entry "Table 5" of Computing Inequality)	2026-12-25	781356e0b6e796c6b28512a709c74091bcecadd862322b7b8c8555ca460669ab	only input; holds cps1-mf.dta, MkTab5.do, table5.do, MKTab5.log, temp1.dta

@@ -1,0 +1,14 @@
+check	ours	target	result
+Table V, part1, dcoll, dusecpu coef (MAIN NUMBER)	0.1524191	.152	passed
+Table V, part1, dcoll, dusecpu se	0.0248412	0.025	passed
+Table V, printed numbers that round to the printed digits (3 of 64 filled in)	3	3	passed
+log: numbers read from the regression blocks (10 equations: 6 fit numbers each, 6 for each of 25 coefficients)	210	210	passed
+log: numbers read from the summary blocks (20 variables with 5 numbers, 15 with 6)	190	190	passed
+log: numbers equal within half a unit of the last digit shown	400	400	passed
+log: numbers equal within 1.5 units of the last digit shown (largest gap, in units)	0.50	1.5 or less	passed
+temp1.dta: industries	194	194	passed
+temp1.dta: variables that we also have	24	24	passed
+temp1.dta: cells equal in single precision	4656	4656	passed
+must miss: T1 no weights	0.0436 (se 0.0212)	not .152	passed
+must miss: T2 computer change 1984 to 1989	0.1880 (se 0.0327)	not .152	passed
+must miss: T3 computer change shuffled across industries	0.0362 (se 0.0186)	not .152	passed

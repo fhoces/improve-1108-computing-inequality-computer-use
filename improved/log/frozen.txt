@@ -1,0 +1,64 @@
+FROZEN BEFORE ANY RUN. Study 1108, Autor, Katz and Krueger (1998), "Computing Inequality". Clock below.
+
+MAIN NUMBER
+Table V, part (1), column "College" (printed page 1190; 191 industries): coefficient on the change in computer use,
+0.152, standard error 0.025. Dependent variable: 100 times the annual change, 1979 to 1993, in the share of college
+graduates in the employment of an industry.
+
+MATCH RULE
+The coefficient must round to the printed 0.152 (three digits). The standard error is reported beside it (printed 0.025).
+A miss is reported as a miss. No tuning.
+Further checks, fixed now:
+ a. every other printed number of Table V (coefficients, standard errors, R2, n, weighted mean changes) rounds to the printed digits;
+ b. the regression blocks and the summary blocks of the authors' log MKTab5.log: gap below half a unit of the last digit
+    shown, plus a tolerance of 1.5 units of the last digit (Stata rounds its display, and works in mixed precision);
+ c. the file temp1.dta that the authors' code saves mid-chain: same industries, all variables, equal in single precision.
+
+INPUTS (one public zip file, on the data archive page of D. Autor, MIT: economics.mit.edu/people/faculty/david-h-autor/data-archive,
+entry "Table 5"; https://www.dropbox.com/s/4uvp724r37wz2mo/akk-comp_table5.zip ; sha256 781356e0b6e7...; files dated 2008)
+ cps1-mf.dta : 967 rows, one per industry (194 consistent industry codes, ind7090) and year (1974, 1979, 1984, 1989, 1993). Means by cell.
+ MkTab5.do   : the code that is translated. table5.do calls it.
+ MKTab5.log, temp1.dta : targets only. No number of ours is computed from them.
+
+WHERE THE CHAIN STARTS
+Cells by industry made by the authors from the Current Population Survey, not survey records. The code that made the cells
+and the industry crosswalk 1970-1990 are not in the package (Data Appendix A.5: available from the authors).
+So the highest level of this route is 6.
+
+STEPS (a stranger can compute the number from these)
+ 1. Keep years 1974, 1979, 1993 for education; one row per industry. usecompw = share using a computer; lesshs, hs, somecoll, coll = shares; educomp = mean years of education.
+ 2. Annual change = 100*(share 1993 - share 1979)/14, for the four shares and for educomp. Lagged education = 10*educomp in 1974.
+ 3. Change in computer use = 10*(usecompw 1993 - usecompw 1984). Not divided by the number of years.
+ 4. Join by industry. Drop an industry when the computer change is missing, or any education change is missing.
+ 5. Drop industries 122 and 301 (the code calls them "two suspect manufacturing industries"; the paper does not mention it).
+ 6. After the drops, divide "weight" of 1979 and of 1993 by its sum. Regression weight = s93*s79/(s93+s79).
+ 7. Weighted least squares with a constant of each change on the computer change (part 1); the same with lagged education (part 2; an industry without it drops out).
+
+STATA TRAPS, OPTION CHOSEN
+ - Single precision: every "gen" and "egen" result is stored as float (4 bytes); "replace" keeps the type of the variable. Expressions are computed in double and rounded when stored. No "double" in the code. "scalar yrs" is double.
+ - Missing: Stata's missing counts as plus infinity in comparisons. The code only tests "== ." and "!= year", so a missing value behaves as missing. No ">" or "<" in the code.
+ - Weights: [w=] in mvreg and summarize means analytic weights ("analytic weights assumed" in the log): weights rescaled to sum to n. Standard deviations use n-1.
+ - Standard errors: classical, not robust; residual variance over n-k (k includes the constant). t distribution with n-k for p and intervals. mvreg gives the same numbers as separate regressions on a common sample.
+ - No "collapse" in this code: the cells come ready-made.
+ - Old "reshape" and "merge": one row per industry and year is required and is tested; unmatched industries stay with missing values and leave at step 4. Row order does not matter, except in rounding.
+
+TESTS THAT MUST FAIL (College coefficient, part 1, must NOT round to 0.152)
+ T1 no weights. T2 computer change 1984 to 1989 in place of 1984 to 1993. T3 computer change shuffled across industries (seed 1108).
+Diagnostics, no rule: industry 122 kept; all in double precision; weights = share of 1993 only.
+
+ALREADY SEEN BEFORE THIS FILE
+The printed Table V; the authors' log with all its results (coefficient .1524191, standard error .0248412); the list of
+variables, and the cells of industries 122, 301, 332. No result of ours. An earlier pass of the census recomputed Table II only.
+
+VERSION
+The code and log are of 1996 to 2008 (the log closed on 12 August 2008), ten years after the article.
+Fri Dec 25 12:20:06 PST 2026
+
+ADDED AFTER THE FIRST RUN (Fri Dec 25 12:22:44 PST 2026)
+- The rule and the steps above are unchanged, and the main number did not move (0.1524191 in the first run).
+- First run: 63 of 64 printed numbers matched. The miss was the weighted mean change of "less than high school" in part (2):
+  -0.5755 against -.576. Our check had taken that mean over the 190 industries of part (2). The authors' code computes the
+  means once, over the 191 industries (one summary in the log), and the table prints the same four numbers in both parts.
+  The check now does what the code does. This choice was forgotten above.
+- Tolerance (b) was written loosely. The check demands half a unit of the last digit shown, the strict reading.
+- Before the first full run the two regressions had been printed once while the translation was being written.

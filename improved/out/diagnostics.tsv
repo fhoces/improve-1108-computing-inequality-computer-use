@@ -1,0 +1,5 @@
+variant	n	coefficient	standard_error
+base	191	0.1524191	0.0248412
+industry 122 kept	192	0.1524192	0.0247758
+all in double precision	191	0.1524191	0.0248412
+weight: share of 1993 only	191	0.1482210	0.0255914

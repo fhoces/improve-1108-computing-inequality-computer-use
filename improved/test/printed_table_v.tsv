@@ -1,0 +1,65 @@
+part	outcome	term	stat	printed
+part1	dcoll	dusecpu	coef	.152
+part1	dsc	dusecpu	coef	
+part1	dhs	dusecpu	coef	
+part1	dlhs	dusecpu	coef	
+part1	dcoll	dusecpu	se	0.025
+part1	dsc	dusecpu	se	
+part1	dhs	dusecpu	se	
+part1	dlhs	dusecpu	se	
+part1	dcoll	_cons	coef	
+part1	dsc	_cons	coef	
+part1	dhs	_cons	coef	
+part1	dlhs	_cons	coef	
+part1	dcoll	_cons	se	
+part1	dsc	_cons	se	
+part1	dhs	_cons	se	
+part1	dlhs	_cons	se	
+part1	dcoll		r2	
+part1	dsc		r2	
+part1	dhs		r2	
+part1	dlhs		r2	
+part1	dcoll		n	191
+part1	dsc		n	
+part1	dhs		n	
+part1	dlhs		n	
+part1	dcoll		mean	
+part1	dsc		mean	
+part1	dhs		mean	
+part1	dlhs		mean	
+part2	dcoll	dusecpu	coef	
+part2	dsc	dusecpu	coef	
+part2	dhs	dusecpu	coef	
+part2	dlhs	dusecpu	coef	
+part2	dcoll	dusecpu	se	
+part2	dsc	dusecpu	se	
+part2	dhs	dusecpu	se	
+part2	dlhs	dusecpu	se	
+part2	dcoll	edlag74	coef	
+part2	dsc	edlag74	coef	
+part2	dhs	edlag74	coef	
+part2	dlhs	edlag74	coef	
+part2	dcoll	edlag74	se	
+part2	dsc	edlag74	se	
+part2	dhs	edlag74	se	
+part2	dlhs	edlag74	se	
+part2	dcoll	_cons	coef	
+part2	dsc	_cons	coef	
+part2	dhs	_cons	coef	
+part2	dlhs	_cons	coef	
+part2	dcoll	_cons	se	
+part2	dsc	_cons	se	
+part2	dhs	_cons	se	
+part2	dlhs	_cons	se	
+part2	dcoll		r2	
+part2	dsc		r2	
+part2	dhs		r2	
+part2	dlhs		r2	
+part2	dcoll		n	
+part2	dsc		n	
+part2	dhs		n	
+part2	dlhs		n	
+part2	dcoll		mean	
+part2	dsc		mean	
+part2	dhs		mean	
+part2	dlhs		mean	
