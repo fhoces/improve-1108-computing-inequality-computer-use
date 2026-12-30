@@ -5,15 +5,15 @@
 | Study | Computing Inequality: Have Computers Changed the Labor Market? |
 | Authors | David H. Autor, Lawrence F. Katz and Alan B. Krueger, 1998 |
 | Version used | Quarterly Journal of Economics 113(4), November 1998, pp. 1169-1213, https://academic.oup.com/qje/article-pdf/113/4/1169/5406877/113-4-1169.pdf. Code, data and log for Table V as posted on an author's data page, with a log of 12 August 2008 |
-| Census score before | 4 of 7: code and data are public, and the code needs Stata, a licensed program |
-| Census score after | 6 of 7: the main result about computers runs again with free software from the authors' prepared data; marks "our translation; the authors' prepared data" |
+| Census score before | 3 of 6: code and data are public, and the code needs Stata, a licensed program |
+| Census score after | 5 of 6: the main result about computers runs again with free software from the authors' prepared data; marks "our translation; the authors' prepared data" |
 | Date | 25 December 2026 |
 | Done by | Claude Opus 5.6 (claude-opus-5-6), under the census project's improvement protocol |
 | Cost | 2.61 dollars at API list prices: 1.51 for the searches, the code and its checks and 1.10 for the second check and this repository |
 
 ## 1. Summary
 
-The authors published the data, the Stata code and the log of Table V, but the code runs only with a Stata licence. This improvement translates that code to Python and runs it on the authors' file. The main result, a faster rise in the share of college graduates in industries where computer use at work rose more (coefficient .152, standard error 0.025 in the paper), comes out as 0.1524191 with 0.0248412, the same digits as the authors' log. The score of 6, not 7, means that the chain starts from averages by industry that the authors made, not from the survey records.
+The authors published the data, the Stata code and the log of Table V, but the code runs only with a Stata licence. This improvement translates that code to Python and runs it on the authors' file. The main result, a faster rise in the share of college graduates in industries where computer use at work rose more (coefficient .152, standard error 0.025 in the paper), comes out as 0.1524191 with 0.0248412, the same digits as the authors' log. The score of 5, not 6, means that the chain starts from averages by industry that the authors made, not from the survey records.
 
 ## 2. What the authors published
 
